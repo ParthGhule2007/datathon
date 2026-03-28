@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --text: #e2e8f0;
+  --bg: #0f172a;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(22, 163, 74, 0.22), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.18), transparent 42%),
+    linear-gradient(120deg, #022f13 0%, #0c4727 40%, #104f2f 100%);
+  color: var(--text);
+  transition: background 0.35s ease, color 0.35s ease;
+  background-attachment: fixed;
+}
+
+body.light {
+  background: radial-gradient(circle at top left, rgba(52, 211, 153, 0.16), transparent 40%),
+    radial-gradient(circle at bottom right, rgba(34, 197, 94, 0.12), transparent 45%),
+    linear-gradient(120deg, #ecfdf5 0%, #dcfce7 45%, #bbf7d0 100%);
+  color: #0f172a;
+}
+
+:root {
+  --primary: #22c55e;
+  --secondary: #10b981;
+  --surface: rgba(10, 39, 29, 0.85);
+  --surface-light: rgba(234, 255, 244, 0.90);
+  --text: #d1fae5;
+  --text-soft: #86efac;
+}
+
+body.light {
+  --surface: rgba(255, 255, 255, 0.92);
+  --surface-light: rgba(243, 247, 255, 0.92);
+  --text: #0f172a;
+  --text-soft: #64748b;
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 14px 40px rgba(3, 12, 30, 0.35);
+  backdrop-filter: blur(14px);
+}
+
+body.light .glass-card {
+  border: 1px solid rgba(100, 116, 139, 0.18);
+  box-shadow: 0 14px 40px rgba(20, 36, 65, 0.2);
+}
+
+.glow-btn:hover {
+  transform: translateY(-1px) scale(1.01);
+  box-shadow: 0 8px 25px rgba(49, 212, 179, 0.35);
+}
+
+.glow-btn {
+  transition: all 0.25s ease;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.4;
+    transform: translateX(-3px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(3px);
+  }
+  100% {
+    opacity: 0.4;
+    transform: translateX(-3px);
+  }
+}
+
+.glass-card {
+  background: rgba(12, 42, 34, 0.75);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  box-shadow: 0 12px 30px rgba(3, 12, 30, 0.4);
+  backdrop-filter: blur(12px);
+}
+
+.premium-mode .glass-card {
+  background: rgba(10, 39, 29, 0.85);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  box-shadow: 0 20px 40px rgba(20, 110, 70, 0.3);
+}
+
+body.light .glass-card {
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes glowFloat {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.01); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+.glow-card {
+  animation: glowFloat 5s ease-in-out infinite;
+}
+
+.glow-fade {
+  animation: pulse 2s ease-in-out infinite;
+}
+
